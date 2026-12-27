@@ -39,7 +39,7 @@ Plus! for Kids (10):
 [.........] Messy Room  
 [.........] RE-man  
 [.........] Snowboarding  
-[.........] Space_Station  
+[Done] Space_Station  
 [.........] Treehouse  
 [.........] Underwater  
   
