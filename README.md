@@ -19,7 +19,7 @@ In order this should be the list of Screensavers to port:
 Plus! for Windows 95 (11):  
 --------------------------  
 [.........] Dangerous Creatures  
-[.........] Inside Your Computer  
+[Done] Inside Your Computer  
 [.........] Leonardo Da Vinci  
 [.........] More Windows  
 [Done] Mystery   
@@ -43,8 +43,8 @@ Plus! for Kids (10):
 [.........] Treehouse  
 [.........] Underwater  
   
-Plus! 98 (17):  
---------------  
+Plus! for Windows 98 (17):  
+--------------------------  
 [.........] Architecture  
 [.........] Cathy  
 [.........] Cityscape  
