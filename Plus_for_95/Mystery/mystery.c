@@ -220,6 +220,7 @@ static Sprite load_sprite(int res_id)
 typedef struct { int x0, y0, x1, y1; } Rect;
 static int W, H;                        /* scene size in original pixels */
 static uint32_t *canvas, *scenery;      /* composed frame, static house */
+static uint32_t *trees;                  /* drawn over most actors */
 
 static void blit(uint32_t *dst, const Image *im, int frame, int x, int y, Rect clip)
 {
@@ -309,7 +310,7 @@ typedef struct {
     int x, y, px, py, anc, edge, flags;
     int first, last, step, state;
     int seq_id, pos, len, frame_ms, count, seen, exit_edge;
-    int frame, sky;
+    int frame, sky, top;
     long due, until;
     int dx0, dy0, dframe;                 /* last drawn */
 } Actor;
@@ -573,7 +574,8 @@ static void build_actors(long now)
         if (v32(r+0x10) == 1) {                                  /* part of house */
             int x = v32(r+4), y = v32(r+8);
             anchor(v32(r+0xc), &x, &y);
-            blit(scenery, spr.img, 0, x, y, all);
+            int res = v16(r + 2);
+            blit(res == 8223 || res == 8224 ? trees : scenery, spr.img, 0, x, y, all);
             continue;
         }
         Actor *a = &actors[nactors++];
@@ -589,24 +591,36 @@ static void build_actors(long now)
         /* stars and moon go behind the house and trees */
         int res = v16(r + 2);
         a->sky = res == 8216 || (res >= 8220 && res <= 8222);
+        /* only the bats and the cat pass in front of the trees */
+        a->top = res == 8200 || res == 8201 || res == 8203;
         place(a, a->flags & 0x800);
         run_step(a, now);
     }
 }
 
-/* Recompose one rectangle of the scene */
+static void overlay(const uint32_t *layer, Rect c)
+{
+    for (int y = c.y0; y < c.y1; y++)
+        for (int x = c.x0; x < c.x1; x++) {
+            uint32_t p = layer[(size_t)y*W + x];
+            if (p != CLEAR) canvas[(size_t)y*W + x] = p;
+        }
+}
+
+static void draw_actor(const Actor *a, Rect c)
+{
+    blit(canvas, a->spr.img, a->frame, a->x, a->y, c);
+}
+
+/* Recompose one rectangle of the scene, back to front */
 static void compose(Rect c)
 {
     for (int y = c.y0; y < c.y1; y++) memset(canvas + (size_t)y*W + c.x0, 0, (size_t)(c.x1 - c.x0)*4);
-    for (int i = 0; i < nactors; i++)
-        if (actors[i].sky) blit(canvas, actors[i].spr.img, actors[i].frame, actors[i].x, actors[i].y, c);
-    for (int y = c.y0; y < c.y1; y++)
-        for (int x = c.x0; x < c.x1; x++) {
-            uint32_t p = scenery[(size_t)y*W + x];
-            if (p != CLEAR) canvas[(size_t)y*W + x] = p;
-        }
-    for (int i = 0; i < nactors; i++)
-        if (!actors[i].sky) blit(canvas, actors[i].spr.img, actors[i].frame, actors[i].x, actors[i].y, c);
+    for (int i = 0; i < nactors; i++) if (actors[i].sky) draw_actor(&actors[i], c);
+    overlay(scenery, c);
+    for (int i = 0; i < nactors; i++) if (!actors[i].sky && !actors[i].top) draw_actor(&actors[i], c);
+    overlay(trees, c);
+    for (int i = 0; i < nactors; i++) if (actors[i].top) draw_actor(&actors[i], c);
 }
 
 /* --------------------------------------------------------------------- main */
@@ -808,11 +822,12 @@ int main(int argc, char **argv)
             view.col = make_taps(view.w, W, view.rx);
             view.row = make_taps(view.h, H, view.ry);
             XSetForeground(d, gc, BlackPixel(d, DefaultScreen(d)));
-            free(canvas); free(scenery);
+            free(canvas); free(scenery); free(trees);
             canvas = malloc((size_t)W*H*4);
             scenery = malloc((size_t)W*H*4);
-            if (!canvas || !scenery) die("out of memory");
-            for (size_t i = 0; i < (size_t)W*H; i++) scenery[i] = CLEAR;
+            trees = malloc((size_t)W*H*4);
+            if (!canvas || !scenery || !trees) die("out of memory");
+            for (size_t i = 0; i < (size_t)W*H; i++) scenery[i] = trees[i] = CLEAR;
             if (img) XDestroyImage(img);
             img = XCreateImage(d, wa.visual, wa.depth, ZPixmap, 0, NULL, view.w, view.h, 32, 0);
             if (!img || !(img->data = malloc((size_t)img->bytes_per_line * img->height)))

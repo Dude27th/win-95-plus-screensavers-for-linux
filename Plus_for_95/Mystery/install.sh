@@ -49,11 +49,21 @@ sudo make -C "$here" install DLL="$src"
 
 # Add to the program list in ~/.xscreensaver
 cfg="$HOME/.xscreensaver"
-entry="  \"Mystery 95\"  mystery95 $flags \\n"
+entry="  \"Win95Plus_Mystery\"  mystery95 $flags \\n"
 defaults="${XSS_DEFAULTS:-/etc/X11/app-defaults/XScreenSaver}"
 
 if [ -f "$cfg" ] && grep -Eq '(^|[[:space:]])mystery95[[:space:]]' "$cfg"; then
-    echo "mystery95 is already listed in $cfg; left unchanged."
+    # Rename an entry added by an earlier version, keeping its options.
+    sed -E 's/"(Mystery 95|Win95Plus_Mistery)"/"Win95Plus_Mystery"/g' "$cfg" > "$tmp/new"
+    grep -q 'Win95Plus_Mystery' "$tmp/new" ||
+        sed -i -E 's/(^|[[:space:]])mystery95([[:space:]]|$)/\1"Win95Plus_Mystery"  mystery95\2/' "$tmp/new"
+    if cmp -s "$cfg" "$tmp/new"; then
+        echo "Win95Plus_Mystery is already listed in $cfg; left unchanged."
+    else
+        cp "$cfg" "$cfg.bak-mystery95"
+        cat "$tmp/new" > "$cfg"
+        echo "Renamed the entry to Win95Plus_Mystery in $cfg"
+    fi
 else
     if [ -f "$cfg" ] && grep -q '^programs:' "$cfg"; then
         cp "$cfg" "$cfg.bak-mystery95"
@@ -86,13 +96,13 @@ else
     ' "$tmp/base" > "$tmp/new"
     grep -q 'mystery95' "$tmp/new" || die "could not edit the program list; $cfg unchanged"
     cat "$tmp/new" > "$cfg"
-    echo "Added \"Mystery 95\" to $cfg"
+    echo "Added \"Win95Plus_Mystery\" to $cfg"
 fi
 
 if command -v xscreensaver-command >/dev/null && xscreensaver-command -time >/dev/null 2>&1; then
     xscreensaver-command -restart >/dev/null 2>&1 || true
 fi
-echo "Done. Choose \"Mystery 95\" in xscreensaver-settings."
+echo "Done. Choose \"Win95Plus_Mystery\" in xscreensaver-settings."
 case "${XDG_CURRENT_DESKTOP:-}" in
     *Cinnamon*) echo "Note: turn off Cinnamon's screensaver and start XScreensaver for this to be used." ;;
 esac

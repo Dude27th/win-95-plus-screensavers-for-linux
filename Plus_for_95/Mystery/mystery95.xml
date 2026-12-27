@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<screensaver name="mystery95" _label="Mystery 95">
+<screensaver name="mystery95" _label="Win95Plus_Mystery">
   <command arg="--root"/>
   <boolean id="sound" _label="Play sounds" arg-set="--sound"/>
   <number id="volume" type="slider" arg="--volume %" _label="Volume"
