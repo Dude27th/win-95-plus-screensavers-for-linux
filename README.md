@@ -35,7 +35,7 @@ Plus! for Kids (10):
 [.........] Baseball  
 [.........] Bugs  
 [.........] Horses  
-[.........] Jungle  
+[Done] Jungle  
 [.........] Messy Room  
 [.........] RE-man  
 [.........] Snowboarding  
