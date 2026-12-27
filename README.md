@@ -7,6 +7,8 @@ This is an ongoing project to port every Windows Plus! Screensaver as a "hack" f
 
 Due to how many of them they are this project will take some time before it gets to full completion.  
 Screensavers will be added one at a time with their own install instructions on each folder and required files.  
+To install each screensaver just download the folder of your selected screensaver and run install.sh.  
+After that you can select your installed screensaver in XScreensaver Settings.  
   
   
   
