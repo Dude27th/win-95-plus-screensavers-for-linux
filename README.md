@@ -38,7 +38,7 @@ Plus! Kids for Windows95 (10):
 [Done] Jungle  
 [.........] Messy Room  
 [.........] RE-man  
-[.........] Snowboarding  
+[?????] Snowboarding  
 [Done] Space_Station  
 [Effect] Treehouse  
 [.........] Underwater  
