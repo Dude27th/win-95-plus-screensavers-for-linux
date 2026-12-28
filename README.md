@@ -14,7 +14,7 @@ After that you can select your installed screensaver in XScreensaver Settings.
   
   
   
-In order this should be the list of Screensavers to port:  
+I checked every Plus! package and in order this should be the list of Screensavers to port:  
   
 Plus! for Windows 95 (11):  
 --------------------------  
@@ -23,7 +23,7 @@ Plus! for Windows 95 (11):
 [.........] Leonardo Da Vinci  
 [.........] More Windows  
 [Done] Mystery   
-[.........] Nature  
+[Done] Nature  
 [Effect] Science  
 [Effect] The 60's USA  
 [.........] The Golden Era  
