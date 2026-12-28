@@ -40,7 +40,7 @@ Plus! Kids for Windows95 (10):
 [.........] RE-man  
 [.........] Snowboarding  
 [Done] Space_Station  
-[.........] Treehouse  
+[Effect] Treehouse  
 [.........] Underwater  
   
 Plus! for Windows 98 (17):  
