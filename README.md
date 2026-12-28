@@ -30,8 +30,8 @@ Plus! for Windows 95 (11):
 [.........] Sports  
 [.........] Travel  
   
-Plus! for Kids (10):  
---------------------  
+Plus! Kids for Windows95 (10):  
+------------------------------  
 [.........] Baseball  
 [.........] Bugs  
 [.........] Horses  
