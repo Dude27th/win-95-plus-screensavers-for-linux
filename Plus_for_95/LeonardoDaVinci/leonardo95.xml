@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<screensaver name="leonardo95" _label="Win95Plus_LeonardoDaVinci">
+  <command arg="--root"/>
+  <boolean id="sound" _label="Play sounds" arg-set="--sound"/>
+  <number id="volume" type="slider" arg="--volume %" _label="Volume"
+          _low-label="Quiet" _high-label="Loud" low="0" high="100" default="100"/>
+  <select id="res">
+    <option id="r640x480" _label="640x480 (4:3)" arg-set="--res 640x480"/>
+    <option id="r800x600" _label="800x600 (4:3)" arg-set="--res 800x600"/>
+    <option id="r1024x768" _label="1024x768 (4:3)" arg-set="--res 1024x768"/>
+    <option id="r1280x720" _label="1280x720 (16:9)" arg-set="--res 1280x720"/>
+    <option id="default" _label="1366x768 (16:9, default)"/>
+    <option id="r1600x900" _label="1600x900 (16:9)" arg-set="--res 1600x900"/>
+    <option id="r1920x1080" _label="1920x1080 (16:9)" arg-set="--res 1920x1080"/>
+    <option id="r1280x800" _label="1280x800 (16:10)" arg-set="--res 1280x800"/>
+    <option id="r1440x900" _label="1440x900 (16:10)" arg-set="--res 1440x900"/>
+    <option id="r1680x1050" _label="1680x1050 (16:10)" arg-set="--res 1680x1050"/>
+    <option id="native" _label="Screen resolution (no scaling)" arg-set="--res native"/>
+  </select>
+  <boolean id="aspect" _label="Keep original shape (black bars)" arg-set="--keep-aspect"/>
+  <_description>
+The "Leonardo da Vinci" scene from Microsoft Plus! for Windows 95.
+Requires your own copy of "Leonardo da Vinci.dll".
+  </_description>
+</screensaver>
