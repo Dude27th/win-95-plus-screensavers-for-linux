@@ -32,7 +32,7 @@ Plus! for Windows 95 (11):
   
 Plus! Kids for Windows95 (10):  
 ------------------------------  
-[.........] Baseball  
+[Done] Baseball  
 [.........] Bugs  
 [.........] Horses  
 [Done] Jungle  
