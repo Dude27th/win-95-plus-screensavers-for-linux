@@ -27,7 +27,7 @@ Plus! for Windows 95 (11):
 [Effect] Science  
 [Effect] The 60's USA  
 [Done] The Golden Era  
-[.........] Sports  
+[Done] Sports  
 [.........] Travel  
   
 Plus! Kids for Windows95 (10):  
