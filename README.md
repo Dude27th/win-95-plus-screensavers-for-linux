@@ -26,7 +26,7 @@ Plus! for Windows 95 (11):
 [Done] Nature  
 [Effect] Science  
 [Effect] The 60's USA  
-[.........] The Golden Era  
+[Done] The Golden Era  
 [.........] Sports  
 [.........] Travel  
   
