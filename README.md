@@ -9,9 +9,14 @@ This project will focus on the screensavers that display animations and graphics
 Due to how many of them they are this project will take some time before it gets to full completion.  
 Screensavers will be added one at a time with their own install instructions on each folder and required files.  
 
+A couple of notes:  
+------------------  
+- Some of these screensavers (and the themes they belong with) where later re-released in future editions of Windows.  
+  This projects organizes them based on their original release, so if you are looking for Win98 screensavers you might find them in the Win95 folders.  
+  
 Installation:  
 -------------  
-To install each screensaver run the "install.sh" that comes inside your screensaver folder.  
+Each screensaver folder comes with it's own "install.sh".    
 You have to run it trough terminal, and it requires sudo to edit the xscreensaver configuration file.  
 After that open your XScreensaver app and it should be there.  
   
