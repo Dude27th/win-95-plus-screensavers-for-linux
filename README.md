@@ -8,13 +8,15 @@ This is an ongoing project to port every Windows Plus! Screensaver as a "hack" f
 This project will focus on the screensavers that display animations and graphics on screen first.  
 Due to how many of them they are this project will take some time before it gets to full completion.  
 Screensavers will be added one at a time with their own install instructions on each folder and required files.  
+
+Installation:  
+-------------  
+To install each screensaver run the "install.sh" that comes inside your screensaver folder.  
+You have to run it trough terminal, and it requires sudo to edit the xscreensaver configuration file.  
+After that open your XScreensaver app and it should be there.  
   
-To install each screensaver just download the folder of your selected screensaver and run install.sh.  
-After that you can select your installed screensaver in XScreensaver Settings.  
   
   
-  
-I checked every Plus! package and in order this should be the list of Screensavers to port:  
   
 Plus! for Windows 95 (11):  
 --------------------------  
