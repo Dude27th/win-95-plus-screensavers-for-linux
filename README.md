@@ -28,11 +28,11 @@ Plus! for Windows 95 (11):
 [Done] Dangerous Creatures  
 [Done] Inside Your Computer  
 [Done] Leonardo Da Vinci  
-[Effect] More Windows  
+[Skipped: Effect] More Windows  
 [Done] Mystery   
 [Done] Nature  
-[Effect] Science  
-[Effect] The 60's USA  
+[Skipped: Effect] Science  
+[Skipped: Effect] The 60's USA  
 [Done] The Golden Era  
 [Done] Sports  
 [Done] Travel  
@@ -47,7 +47,7 @@ Plus! Kids for Windows95 (10):
 [.........] RE-man  
 [?????] Snowboarding  
 [Done] Space_Station  
-[Effect] Treehouse  
+[Skipped: Effect] Treehouse  
 [.........] Underwater  
   
 Plus! for Windows 98 (17):  
