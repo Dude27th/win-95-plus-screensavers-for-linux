@@ -89,8 +89,28 @@ else
     echo "Added \"Win95Plus_InsideYourComputer\" to $cfg"
 fi
 
-if command -v xscreensaver-command >/dev/null && xscreensaver-command -time >/dev/null 2>&1; then
-    xscreensaver-command -restart >/dev/null 2>&1 || true
+# Restart the XScreensaver daemon (or start it) so it picks up the new entry
+if ! command -v xscreensaver >/dev/null || ! command -v xscreensaver-command >/dev/null; then
+    echo "XScreensaver was not found, so no daemon was restarted."
+elif [ -z "${DISPLAY:-}" ]; then
+    echo "No graphical display here: restart XScreensaver from your desktop session."
+else
+    xscreensaver-command -exit >/dev/null 2>&1 || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        xscreensaver-command -time >/dev/null 2>&1 || break
+        sleep 0.3
+    done
+    setsid xscreensaver -no-splash </dev/null >/dev/null 2>&1 &
+    running=""
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        sleep 0.5
+        if xscreensaver-command -time >/dev/null 2>&1; then running=1; break; fi
+    done
+    if [ -n "$running" ]; then
+        echo "XScreensaver daemon restarted."
+    else
+        echo "Could not restart the XScreensaver daemon. Start it with: xscreensaver -no-splash &"
+    fi
 fi
 echo "Done. Choose \"Win95Plus_InsideYourComputer\" in xscreensaver-settings."
 case "${XDG_CURRENT_DESKTOP:-}" in
