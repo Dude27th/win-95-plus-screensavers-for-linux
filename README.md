@@ -25,7 +25,7 @@ After that open your XScreensaver app and it should be there.
   
 Plus! for Windows 95 (11):  
 --------------------------  
-[.........] Dangerous Creatures  
+[Done] Dangerous Creatures  
 [Done] Inside Your Computer  
 [Done] Leonardo Da Vinci  
 [.........] More Windows  
