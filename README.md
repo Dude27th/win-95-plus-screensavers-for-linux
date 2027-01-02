@@ -28,7 +28,7 @@ Plus! for Windows 95 (11):
 [Done] Dangerous Creatures  
 [Done] Inside Your Computer  
 [Done] Leonardo Da Vinci  
-[.........] More Windows  
+[Effect] More Windows  
 [Done] Mystery   
 [Done] Nature  
 [Effect] Science  
